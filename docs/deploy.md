@@ -32,6 +32,12 @@ Crie o subdomínio em duckdns.org e execute `sudo bash deploy/instalar.sh`: adic
 domínio ao updater do DuckDNS, emite o certificado (renovação automática pelo certbot) e
 ativa `deploy/nginx-torquegestao.conf`.
 
+## Telegram (RF07)
+
+1. Preencha `TELEGRAM_BOT_TOKEN` e `TELEGRAM_BOT_USERNAME` (sem `@`) em `deploy/.env.prod`.
+2. Suba tudo com o perfil: `docker compose -f docker-compose.prod.yml --env-file deploy/.env.prod --profile telegram up -d`.
+3. Um token só pode ter um poller ativo; pare o bot local antes (senão: erro 409).
+
 ## Atualizar
 
 ```sh
@@ -55,4 +61,3 @@ curl -s https://torquegestao.duckdns.org/api/health   # {"status":"ok","database
 - Rate limit de login (`limit_req`) e fechamento de `/api/docs` em produção.
 - Backup agendado do Postgres, com teste de restauração.
 - Deploy automático via CI/CD e monitoramento do `/api/health`.
-- Telegram (RF07): preencher `TELEGRAM_BOT_TOKEN` e subir com `--profile telegram`.
