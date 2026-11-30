@@ -45,6 +45,24 @@ services:
       timeout: 5s
       retries: 5
 
+  # RF07: recebe /start <token> do bot. Um token só pode ter UM poller ativo (senão 409).
+  telegram-poller:
+    build:
+      context: ./apps/api
+    profiles: ["telegram"]
+    restart: unless-stopped
+    command: python -m app.telegram_poller
+    environment:
+      DATABASE_URL: postgresql+psycopg2://torque:${DB_PASSWORD}@db:5432/torque_gestao
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY}
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+      TELEGRAM_BOT_USERNAME: ${TELEGRAM_BOT_USERNAME:-}
+      ENVIRONMENT: production
+    networks: [interna]
+    depends_on:
+      db:
+        condition: service_healthy
+
   web:
     image: nginx:1.27-alpine
     restart: unless-stopped

@@ -32,6 +32,14 @@ Crie o subdomínio em duckdns.org e execute `sudo bash deploy/instalar.sh`: adic
 domínio ao updater do DuckDNS, emite o certificado (renovação automática pelo certbot) e
 ativa `deploy/nginx-torquegestao.conf`.
 
+## Telegram (RF07)
+
+1. Preencha `TELEGRAM_BOT_TOKEN` e `TELEGRAM_BOT_USERNAME` (sem `@`) em `deploy/.env.prod`.
+2. Com o token preenchido, os scripts de `deploy/` ativam sozinhos o perfil `telegram`
+   (`deploy/comum.sh`), e o deploy contínuo reconstrói o poller junto com a API. À mão:
+   `docker compose -f docker-compose.prod.yml --env-file deploy/.env.prod --profile telegram up -d`.
+3. Um token só pode ter um poller ativo; pare o bot local antes (senão: erro 409).
+
 ## Atualizar (deploy contínuo)
 
 O servidor se atualiza sozinho. O timer `torque-deploy` roda `deploy/atualizar.sh`
@@ -136,6 +144,5 @@ bash deploy/backup.sh && bash deploy/testar-restauracao.sh
 ## Pendências
 
 - Cópia dos backups para fora do servidor (HD externo ou nuvem).
-- Telegram (RF07) em produção: o poller ainda não está no `docker-compose.prod.yml`;
-  trocar por webhook ou worker dedicado.
+- Telegram (RF07): trocar o polling por webhook.
 - Limite de login em memória vale para um processo só; com vários workers, mover para o Redis.
