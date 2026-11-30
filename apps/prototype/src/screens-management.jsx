@@ -537,7 +537,7 @@ const Configuracoes = ({ showToast }) => {
             </Section>
             <Section title="Sobre o sistema" icon={<IcInfo size={18}/>}>
               <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:10 }}>
-                {[['Versão','1.0.0-beta'],['Backend','Python · FastAPI · PostgreSQL'],['Frontend','React · TypeScript'],['Hospedagem','Render + Vercel']].map(([k,v])=>(
+                {[['Versão','1.0.0'],['Backend','Python · FastAPI · PostgreSQL'],['Frontend','React'],['Hospedagem','Servidor próprio · Docker · HTTPS']].map(([k,v])=>(
                   <div key={k} style={{ padding:'10px 14px', background:C.bg, borderRadius:8 }}>
                     <div style={{ fontSize:10, fontWeight:600, color:C.fgSubtle, textTransform:'uppercase', letterSpacing:'0.07em', marginBottom:2 }}>{k}</div>
                     <div style={{ fontSize:13, fontWeight:600, color:C.fg }}>{v}</div>

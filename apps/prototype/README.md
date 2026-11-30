@@ -154,5 +154,5 @@ usa 18000, permitindo manter a aplicação local na porta 8000.
 O cenário verifica dashboard, cadastro, orçamento de R$ 191,00, todas as cinco
 etapas, recarga, consulta pelo portal e expiração da sessão.
 
-O escopo desta entrega termina na Fase 4 (24/09): integração e testes.
-Deploy em Render/Vercel pertence à Fase 5 (25/09 a 01/10).
+Produção: [torquegestao.duckdns.org](https://torquegestao.duckdns.org), servida pelo
+nginx do servidor próprio; ver [`docs/deploy.md`](../../docs/deploy.md).
