@@ -7,7 +7,7 @@ Uso (só biblioteca padrão, não precisa instalar nada):
 
     python tests/smoke.py https://torquegestao.duckdns.org/api
     python tests/smoke.py https://torquegestao.duckdns.org/api \
-        --front https://torquegestao.duckdns.org
+        --front https://torquegestao.duckdns.org --producao
 
     # com login, também confere token, perfil e as listagens principais:
     SMOKE_EMAIL=admin@... SMOKE_PASSWORD=... python tests/smoke.py <url-da-api>
@@ -66,9 +66,18 @@ def _json(texto: str):
 
 
 def verificar_api(
-    abrir: Transporte, email: str = "", senha: str = "", limite: float = LIMITE_SEGUNDOS
+    abrir: Transporte,
+    email: str = "",
+    senha: str = "",
+    limite: float = LIMITE_SEGUNDOS,
+    producao: bool = False,
 ) -> list[Resultado]:
-    """Roda os passos do smoke test na API e devolve um resultado por passo."""
+    """
+    Roda os passos do smoke test na API e devolve um resultado por passo.
+
+    Com `producao=True`, confere que a documentação (/docs, /openapi.json) está
+    FECHADA, em vez de conferir o contrato publicado.
+    """
     resultados: list[Resultado] = []
 
     def registrar(nome: str, ok: bool, detalhe: str = ""):
@@ -94,13 +103,21 @@ def verificar_api(
     if status != 200:  # sem API não adianta seguir
         return resultados
 
-    status, corpo, _ = chamar("GET", "/openapi.json")
-    caminhos = (_json(corpo) or {}).get("paths", {})
-    registrar(
-        "Contrato OpenAPI publicado com as rotas principais",
-        status == 200 and {"/clientes", "/ordens-servico", "/auth/login"} <= set(caminhos),
-        f"status {status}, {len(caminhos)} rotas",
-    )
+    if producao:
+        fechadas = {rota: chamar("GET", rota)[0] for rota in ("/docs", "/openapi.json")}
+        registrar(
+            "Documentação da API fechada em produção (404)",
+            all(s == 404 for s in fechadas.values()),
+            ", ".join(f"{rota} {s}" for rota, s in fechadas.items()),
+        )
+    else:
+        status, corpo, _ = chamar("GET", "/openapi.json")
+        caminhos = (_json(corpo) or {}).get("paths", {})
+        registrar(
+            "Contrato OpenAPI publicado com as rotas principais",
+            status == 200 and {"/clientes", "/ordens-servico", "/auth/login"} <= set(caminhos),
+            f"status {status}, {len(caminhos)} rotas",
+        )
 
     status, _, _ = chamar("GET", "/clientes")
     registrar("Rota protegida recusa acesso sem token (401)", status == 401, f"status {status}")
@@ -170,6 +187,9 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Smoke test somente leitura do Torque Gestão.")
     parser.add_argument("api", help="URL base da API, ex.: https://torquegestao.duckdns.org/api")
     parser.add_argument("--front", help="URL do front-end, ex.: https://torquegestao.duckdns.org")
+    parser.add_argument(
+        "--producao", action="store_true", help="exige a documentação da API fechada (/docs 404)"
+    )
     parser.add_argument("--limite", type=float, default=LIMITE_SEGUNDOS, help="tempo máximo por chamada (s)")
     args = parser.parse_args(argv)
 
@@ -179,6 +199,7 @@ def main(argv: list[str] | None = None) -> int:
         os.environ.get("SMOKE_EMAIL", ""),
         os.environ.get("SMOKE_PASSWORD", ""),
         args.limite,
+        args.producao,
     )
     if args.front:
         print(f"Front-end: {args.front}")

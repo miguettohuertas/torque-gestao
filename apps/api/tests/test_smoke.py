@@ -192,3 +192,25 @@ def test_transporte_http_le_resposta_de_sucesso(monkeypatch):
 
     assert (status, corpo) == (200, "olá")
     assert capturado["url"] == "http://x.test/api/health"
+
+
+def test_smoke_em_producao_exige_a_documentacao_fechada(client):
+    # A API local tem a documentação aberta: em modo produção isso é uma falha.
+    resultados = smoke.verificar_api(_transporte_local(client), producao=True)
+    assert _falhas(resultados) == ["Documentação da API fechada em produção (404)"]
+
+    def _producao(metodo, caminho, cabecalhos, corpo):
+        if caminho in ("/docs", "/openapi.json"):
+            return 404, '{"detail":"Not Found"}', 0.01
+        return _transporte_local(client)(metodo, caminho, cabecalhos, corpo)
+
+    assert _falhas(smoke.verificar_api(_producao, producao=True)) == []
+
+
+def test_main_aceita_o_modo_producao(client, monkeypatch, capsys):
+    monkeypatch.setattr(smoke, "transporte_http", lambda url, timeout=15.0: _transporte_local(client))
+    monkeypatch.delenv("SMOKE_EMAIL", raising=False)
+    monkeypatch.delenv("SMOKE_PASSWORD", raising=False)
+
+    assert smoke.main(["http://api.local", "--producao"]) == 1
+    assert "[FALHA] Documentação da API fechada em produção" in capsys.readouterr().out

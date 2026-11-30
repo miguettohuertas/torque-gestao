@@ -22,6 +22,7 @@ SEM_PERMISSAO = {403: _resposta("O perfil do usuário não pode acessar este rec
 NAO_ENCONTRADO = {404: _resposta("Registro não encontrado.")}
 CONFLITO = {409: _resposta("Conflito com o estado atual dos dados.")}
 REQUISICAO_INVALIDA = {400: _resposta("Requisição inconsistente com as regras de negócio.")}
+MUITAS_TENTATIVAS = {429: _resposta("Muitas tentativas de login que falharam; aguarde o tempo de Retry-After.")}
 INDISPONIVEL = {503: _resposta("Integração externa não configurada.")}
 
 # Toda rota protegida por login e perfil.

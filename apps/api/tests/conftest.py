@@ -88,6 +88,16 @@ def client(db_session):
     app.dependency_overrides.clear()
 
 
+@pytest.fixture(autouse=True)
+def _zerar_limite_de_login():
+    """Os contadores de falhas de login vivem em memória: cada teste começa do zero."""
+    from app.routers import auth
+
+    auth.limite_por_conta.reiniciar()
+    auth.limite_por_ip.reiniciar()
+    yield
+
+
 @pytest.fixture()
 def admin_user(db_session):
     """Usuário Admin já persistido, pronto para testar login (RF06)."""

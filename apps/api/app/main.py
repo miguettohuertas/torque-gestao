@@ -7,12 +7,14 @@ completo via `docker compose up`):
     uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 
 Documentação interativa (RNF06 — OpenAPI/Swagger): http://localhost:8000/docs
+(fechada em produção, ver `rotas_de_documentacao`).
 """
 import os
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from app.config import settings
 from app.core.entrada_segura import RejeitarCaractereNulo
 from app.routers import (
     auth,
@@ -23,10 +25,23 @@ from app.routers import (
     veiculos,
 )
 
+
+def rotas_de_documentacao(ambiente: str) -> dict:
+    """
+    Em produção, /docs, /redoc e /openapi.json ficam fechados (404): o mapa
+    completo da API não precisa estar público. Em desenvolvimento e nos testes
+    continuam abertos (o teste de contrato lê o /openapi.json).
+    """
+    if ambiente == "production":
+        return {"docs_url": None, "redoc_url": None, "openapi_url": None}
+    return {}
+
+
 app = FastAPI(
     title="Torque Gestão API",
-    description="API do sistema de gestão de oficinas mecânicas Torque Gestão (MVP 2).",
-    version="0.1.0",
+    description="API do sistema de gestão de oficinas mecânicas Torque Gestão.",
+    version="1.0.0",
+    **rotas_de_documentacao(settings.ENVIRONMENT),
 )
 
 # CORS_ORIGINS (lista separada por vírgula) restringe as origens em produção;

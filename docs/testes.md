@@ -25,19 +25,19 @@ O projeto cobre os onze tipos de teste mais cobrados no mercado. A coluna
 
 | # | Tipo | O que responde | Ferramenta | Onde fica | Qtde | Como rodar |
 |---|---|---|---|---|---|---|
-| 1 | **Unitário** | Uma peça isolada funciona? | pytest, `node:test` | `test_entrada_segura.py` (middleware), `test_smoke.py` (script), `apps/prototype/tests/api.test.cjs` | 16 + 14 + 7 | `pytest`, `npm test` |
-| 2 | **Integração** | As camadas funcionam juntas (HTTP → FastAPI → SQLAlchemy → banco)? | pytest + `TestClient`, SQLite e PostgreSQL | `apps/api/tests/test_*.py` | a maior parte dos 377 | `pytest` |
+| 1 | **Unitário** | Uma peça isolada funciona? | pytest, `node:test` | `test_entrada_segura.py` (middleware), `test_smoke.py` (script), `apps/prototype/tests/api.test.cjs` | 16 + 16 + 7 | `pytest`, `npm test` |
+| 2 | **Integração** | As camadas funcionam juntas (HTTP → FastAPI → SQLAlchemy → banco)? | pytest + `TestClient`, SQLite e PostgreSQL | `apps/api/tests/test_*.py` | a maior parte dos 391 | `pytest` |
 | 3 | **Ponta a ponta (E2E)** | O usuário consegue fazer o fluxo pelo navegador? | Playwright (Chromium) | `apps/prototype/tests/*.spec.cjs` | 6 | `npm run test:e2e` |
 | 4 | **Aceitação (UAT)** | O sistema cumpre os critérios de aceite do RF01–RF07, ditos pelo negócio? | pytest-bdd (Gherkin em português) | `apps/api/tests/aceitacao/*.feature` | 34 | `pytest -m aceitacao` |
 | 5 | **Regressão** | Algo que funcionava quebrou? | A suíte inteira, a cada push/PR no CI | `.github/workflows/ci.yml` | tudo | automático no CI |
-| 6 | **Segurança** | JWT, SQL injection, RBAC, LGPD e entradas hostis estão protegidos? | pytest | `test_seguranca.py`, `test_rbac_matriz.py`, `test_entrada_segura.py` | 147 | `pytest -m seguranca` |
+| 6 | **Segurança** | JWT, SQL injection, RBAC, LGPD e entradas hostis estão protegidos? | pytest | `test_seguranca.py`, `test_rbac_matriz.py`, `test_entrada_segura.py`, `test_limite_login.py` | 157 | `pytest -m seguranca` |
 | 7 | **Contrato de API** | A API cumpre o que o OpenAPI (Swagger) promete, para qualquer entrada? | Schemathesis (gera casos a partir do OpenAPI) | `test_contrato_api.py` | 29 | `pytest -m contrato` |
-| 8 | **Smoke** | O sistema subiu e responde (logo após um deploy)? | Script somente leitura + pytest | `tests/smoke.py`, `test_smoke.py` | 14 | `python apps/api/tests/smoke.py <url>` |
+| 8 | **Smoke** | O sistema subiu e responde (logo após um deploy)? | Script somente leitura + pytest | `tests/smoke.py`, `test_smoke.py` | 16 | `python apps/api/tests/smoke.py <url> --producao` |
 | 9 | **Desempenho** | Consultas e tempos estão dentro do orçamento (sem N+1)? | pytest (conta SQL e mede tempo) | `test_desempenho.py` | 8 | `pytest -m desempenho` |
 | 10 | **Carga** | Aguenta muitos usuários ao mesmo tempo? | Locust | `apps/api/tests/carga/` | 3 perfis de usuário | `python tests/carga/executar.py` |
 | 11 | **Acessibilidade** | Pessoas com deficiência conseguem usar as telas (WCAG 2.1 AA)? | axe-core + Playwright | `zz-acessibilidade.spec.cjs` | 6 | `npm run test:e2e` |
 
-Total: **377 testes de API (pytest)**, **7 unitários do front** e **12 E2E**
+Total: **391 testes de API (pytest)**, **7 unitários do front** e **12 E2E**
 (6 de fluxo e 6 de acessibilidade), mais a carga com Locust. Usabilidade
 com pessoas reais e testes de mutação ficam fora (ver seção 8).
 

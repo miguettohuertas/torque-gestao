@@ -30,3 +30,9 @@ htmlcov/
 
 # Relatórios do teste de carga
 apps/api/tests/carga/relatorio/
+
+# Cache do Hypothesis (testes de contrato)
+.hypothesis/
+
+# Backups do banco (deploy/backup.sh)
+backups/
