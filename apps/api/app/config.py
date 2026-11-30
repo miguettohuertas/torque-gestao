@@ -19,6 +19,11 @@ class Settings(BaseSettings):
     JWT_ALGORITHM: str = "HS256"
     JWT_EXPIRE_MINUTES: int = 60
 
+    # Limite de tentativas de login que falharam (proteção contra força bruta)
+    LOGIN_MAX_FALHAS_POR_CONTA: int = 5
+    LOGIN_MAX_FALHAS_POR_IP: int = 30
+    LOGIN_JANELA_SEGUNDOS: int = 900
+
     # Notificações por Telegram (RF07). Sem token, o envio é desativado.
     TELEGRAM_BOT_TOKEN: str = ""
     TELEGRAM_BOT_USERNAME: str = ""

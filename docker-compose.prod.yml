@@ -55,7 +55,7 @@ services:
     environment:
       DATABASE_URL: postgresql+psycopg2://torque:${DB_PASSWORD}@db:5432/torque_gestao
       JWT_SECRET_KEY: ${JWT_SECRET_KEY}
-      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:?defina TELEGRAM_BOT_TOKEN}
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
       TELEGRAM_BOT_USERNAME: ${TELEGRAM_BOT_USERNAME:-}
       ENVIRONMENT: production
     networks: [interna]

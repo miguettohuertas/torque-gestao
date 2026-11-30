@@ -1,0 +1,31 @@
+name: Smoke test da produção
+
+# Verificação rápida e SOMENTE LEITURA do ambiente publicado (nada é criado):
+# confere API, banco, documentação fechada, proteção das rotas e o front-end.
+# Roda de hora em hora (monitoramento: o GitHub avisa por e-mail quando falha)
+# e pode ser disparado à mão (Actions > Run workflow). O deploy automático
+# (deploy/atualizar.sh) roda o mesmo teste logo depois de publicar.
+
+on:
+  schedule:
+    - cron: "17 * * * *"   # de hora em hora
+  workflow_dispatch:
+    inputs:
+      api:
+        description: URL da API
+        default: https://torquegestao.duckdns.org/api
+      front:
+        description: URL do front-end
+        default: https://torquegestao.duckdns.org
+
+jobs:
+  smoke:
+    name: Smoke test (produção)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - name: Rodar o smoke test
+        run: python apps/api/tests/smoke.py "${{ inputs.api || 'https://torquegestao.duckdns.org/api' }}" --front "${{ inputs.front || 'https://torquegestao.duckdns.org' }}" --producao

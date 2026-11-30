@@ -35,7 +35,7 @@ O projeto foi desenvolvido a partir da elicitação de requisitos junto a oficin
 | **Mecânicos/Técnicos** | Profissionais que atuam diretamente no veículo, com interface de leitura rápida para atualização de diagnósticos e status. |
 | **Clientes finais** | Proprietários de veículos que acompanham o progresso do serviço e consultam o histórico de manutenções pelo portal de autoatendimento. |
 
-## Funcionalidades previstas
+## Funcionalidades
 
 - Login unificado com acesso diferenciado por perfil (Admin, Mecânico, Cliente);
 - Dashboard administrativo com indicadores operacionais (OS abertas, receita, entregas);
@@ -56,11 +56,11 @@ O detalhamento de todas as 19 telas especificadas está no relatório em [`docs/
 | Camada | Tecnologia |
 |---|---|
 | Back-end | Python com FastAPI (APIs RESTful) |
-| Front-end | JavaScript/TypeScript com React |
+| Front-end | JavaScript com React (Babel standalone, sem etapa de build) |
 | Banco de dados | PostgreSQL |
 | Notificações | Telegram Bot API (substitui e-mail/SMS) |
-| Conteinerização / CI-CD | Docker + GitHub Actions |
-| Hospedagem | Render (back-end e banco) e Vercel (front-end) |
+| Conteinerização / CI-CD | Docker + GitHub Actions (CI) e deploy contínuo com systemd (CD) |
+| Hospedagem | Servidor próprio com Docker, nginx, HTTPS (Let's Encrypt) e DuckDNS |
 | Versionamento | Git / GitHub |
 | Protótipo | React com Babel Standalone, hospedado no Surge.sh |
 
@@ -78,19 +78,20 @@ Principais riscos mapeados: vazamento de dados de clientes, SQL Injection em for
 ```text
 torque-gestao/
 ├── apps/
-│   └── prototype/      # Protótipo de alta fidelidade em React (Babel standalone)
-├── packages/
-│   └── ui/              # Componentes de UI e definições do design system
+│   ├── api/             # Back-end FastAPI, migrations (Alembic) e testes
+│   └── prototype/       # Front-end React (Babel standalone) e testes E2E
+├── deploy/              # nginx, backup, restauração e deploy contínuo da produção
 ├── docs/
 │   ├── academic/        # Relatórios acadêmicos oficiais (PAC V, PAC VI)
+│   ├── entregas/        # Registro de cada entrega, com evidências
 │   ├── design-system/   # Preview dos componentes do UI Kit
-│   └── specs/           # Especificações técnicas e relatórios de módulos
-├── assets/
-│   └── styles/          # Estilos globais e tokens de tema
-└── README.md
+│   ├── deploy.md        # Operação da produção
+│   └── testes.md        # Estratégia e matriz de testes
+├── packages/ui/         # Componentes de UI e definições do design system
+├── assets/styles/       # Estilos globais e tokens de tema
+├── scripts/             # Geração dos documentos e diagramas
+└── .github/workflows/   # CI e smoke test da produção
 ```
-
-> Estrutura preparada para receber `apps/web` (frontend em produção), `apps/api` (backend) e `packages/config` (configurações compartilhadas de lint/format/tsconfig) conforme o projeto avança no PAC VI.
 
 ## Fundamentos visuais
 
@@ -111,11 +112,13 @@ torque-gestao/
 - **Concluído — RF01 a RF05:** CRUD de clientes (validação de CPF/CNPJ e busca), CRUD de veículos (validação de placa Mercosul/antiga), catálogo de serviços e peças, e emissão/acompanhamento de ordens de serviço com orçamento calculado a partir do catálogo e histórico de status — todos implementados e testados (`apps/api/tests/`). Detalhes, cronograma e responsáveis em [`docs/academic/documentacao-mvp1.tex`](docs/academic/documentacao-mvp1.tex).
 - **Concluído — Fase 4:** front-end e portal do cliente integrados à API real, com testes das regras de OS; evidências em [`docs/entregas/fase4-24-09.md`](docs/entregas/fase4-24-09.md).
 - **Concluído — RF07:** notificações de status da OS por Telegram, em substituição a e-mail/SMS, com vínculo opt-in do cliente.
+- **Concluído — testes automatizados:** 410 testes (391 de API, 7 unitários do front-end, 12 E2E) e carga com Locust, cobrindo 11 tipos de teste: unitário, integração, E2E, aceitação (Dado/Quando/Então), regressão, segurança, contrato de API, smoke, desempenho, carga e acessibilidade (WCAG 2.1 AA). Cobertura de 100% (linhas e ramos) no back-end, exigida pelo CI em SQLite e PostgreSQL. Estratégia, matriz requisito × teste e comandos em [`docs/testes.md`](docs/testes.md).
 - **Concluído — deploy:** sistema em produção em [torquegestao.duckdns.org](https://torquegestao.duckdns.org); arquitetura e operação em [`docs/deploy.md`](docs/deploy.md).
+- **Concluído com atraso — melhorias da N2 (prometidas para 05/11, entregues em 30/11):** deploy contínuo, backup diário com teste de restauração, monitoramento de hora em hora, limite de tentativas de login e documentação da API fechada em produção. Registro do atraso e evidências em [`docs/entregas/n2-05-11.md`](docs/entregas/n2-05-11.md).
 
 ## Próximos passos
 
-1. Automatizar o deploy (CI/CD) e configurar backup do banco.
+1. Copiar os backups para fora do servidor (HD externo ou nuvem).
 2. Em produção, trocar o poller do Telegram por webhook ou por um worker dedicado.
 
 ## Equipe
@@ -169,14 +172,3 @@ Guias detalhados: [API e execução sem Docker](apps/api/README.md) · [front-en
 ---
 
 *Projeto desenvolvido como parte da disciplina PAC (Projeto de Aprendizagem Colaborativa) — Engenharia de Software, Católica SC, Joinville/SC.*
-
-
-## Integração com a API — Fase 4
-
-O front-end em `apps/prototype` agora autentica pela API e persiste clientes,
-veículos e ordens de serviço. O portal consulta somente os dados vinculados ao
-cliente autenticado. Veja [execução, acesso ao portal e testes](apps/prototype/README.md).
-Aplique `alembic upgrade head` antes de usar a nova versão, inclusive em bancos
-existentes. O documento do MVP continua em `docs/academic/documentacao-mvp1.tex`.
-
-Checklist e evidências da entrega até 24/09: [Fase 4](docs/entregas/fase4-24-09.md).
