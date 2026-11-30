@@ -119,8 +119,9 @@ torque-gestao/
 
 ## Próximos passos
 
-1. Copiar os backups para fora do servidor (HD externo ou nuvem).
-2. Em produção, trocar o poller do Telegram por webhook ou por um worker dedicado.
+1. Implantar o sistema em produção na oficina parceira, com os dados reais.
+2. Copiar os backups para fora do servidor (HD externo ou nuvem).
+3. Em produção, trocar o poller do Telegram por webhook ou por um worker dedicado.
 
 ## Equipe
 

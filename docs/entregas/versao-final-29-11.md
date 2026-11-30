@@ -9,10 +9,17 @@ A agenda previa a versão final em 29/11, já com o retorno do cliente parceiro
 incorporado. Ela foi fechada em 30/11, no mesmo dia em que as melhorias da N2 foram
 entregues e publicadas (ver [`n2-05-11.md`](n2-05-11.md)).
 
+A implantação no cliente, prevista para 16/11, também não aconteceu: o retorno abaixo
+veio de uma demonstração, não do uso da oficina.
+
 ## Retorno do cliente parceiro
 
-> **A PREENCHER:** oficina, nome e função de quem deu o retorno, data, e como a pessoa
-> conheceu o sistema (apresentação ou uso, por quem, em qual ambiente).
+- **Avaliadora:** Patrícia Honorato dos Santos, gerente e analista financeira da
+  oficina parceira. É mãe do integrante Lucas Honorato dos Santos.
+- **Como avaliou:** de 23 a 29/11/2026, acompanhou o Lucas usando o sistema no
+  computador dele, com o sistema rodando localmente (Docker), e não em produção.
+- **Implantação na oficina:** não realizada. A oficina ainda não usa o sistema em
+  produção; os acessos ao servidor nesse período não mostram uso pela oficina.
 
 Retorno, na íntegra:
 
@@ -37,3 +44,8 @@ correção de informação:
   cobertura de 100%, fluxo E2E e acessibilidade no navegador, e teste de carga.
 - Publicada pelo deploy contínuo: backup antes, containers recriados e smoke test
   da produção aprovado.
+
+## Pendente
+
+- Implantar o sistema em produção na oficina e cadastrar os dados reais. As contas,
+  o backup diário e o deploy contínuo já estão prontos para isso.
