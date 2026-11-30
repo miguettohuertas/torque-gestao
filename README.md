@@ -111,10 +111,11 @@ torque-gestao/
 - **Concluído — infraestrutura local:** `docker compose up` sobe API e PostgreSQL juntos com um único comando; migration do Alembic e login/RBAC testados via Swagger de ponta a ponta.
 - **Concluído — RF01 a RF05:** CRUD de clientes (validação de CPF/CNPJ e busca), CRUD de veículos (validação de placa Mercosul/antiga), catálogo de serviços e peças, e emissão/acompanhamento de ordens de serviço com orçamento calculado a partir do catálogo e histórico de status — todos implementados e testados (`apps/api/tests/`). Detalhes, cronograma e responsáveis em [`docs/academic/documentacao-mvp1.tex`](docs/academic/documentacao-mvp1.tex).
 - **Concluído — Fase 4:** front-end e portal do cliente integrados à API real, com testes das regras de OS; evidências em [`docs/entregas/fase4-24-09.md`](docs/entregas/fase4-24-09.md).
-- **Concluído — RF07:** notificações de status da OS por Telegram, em substituição a e-mail/SMS, com vínculo opt-in do cliente.
+- **Concluído — RF07:** notificações de status da OS por Telegram, em substituição a e-mail/SMS, com vínculo opt-in do cliente; em produção desde 05/10.
 - **Concluído — testes automatizados:** 410 testes (391 de API, 7 unitários do front-end, 12 E2E) e carga com Locust, cobrindo 11 tipos de teste: unitário, integração, E2E, aceitação (Dado/Quando/Então), regressão, segurança, contrato de API, smoke, desempenho, carga e acessibilidade (WCAG 2.1 AA). Cobertura de 100% (linhas e ramos) no back-end, exigida pelo CI em SQLite e PostgreSQL. Estratégia, matriz requisito × teste e comandos em [`docs/testes.md`](docs/testes.md).
 - **Concluído — deploy:** sistema em produção em [torquegestao.duckdns.org](https://torquegestao.duckdns.org); arquitetura e operação em [`docs/deploy.md`](docs/deploy.md).
 - **Concluído com atraso — melhorias da N2 (prometidas para 05/11, entregues em 30/11):** deploy contínuo, backup diário com teste de restauração, monitoramento de hora em hora, limite de tentativas de login e documentação da API fechada em produção. Registro do atraso e evidências em [`docs/entregas/n2-05-11.md`](docs/entregas/n2-05-11.md).
+- **Concluído com atraso — versão final v1.0.0 (prevista para 29/11, entregue em 30/11):** retorno do cliente parceiro e mudanças em [`docs/entregas/versao-final-29-11.md`](docs/entregas/versao-final-29-11.md) e no [`CHANGELOG.md`](CHANGELOG.md).
 
 ## Próximos passos
 
