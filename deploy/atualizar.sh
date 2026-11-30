@@ -65,7 +65,10 @@ else:
     log "CI verde."
 fi
 
-subir() { "${COMPOSE[@]}" up -d --build --remove-orphans; }
+# --force-recreate: no Compose 2.37 do servidor, `up --build` gerava a imagem nova
+# mas mantinha os containers antigos rodando. Recria tudo (o banco reinicia em
+# segundos; os dados ficam no volume).
+subir() { "${COMPOSE[@]}" up -d --build --force-recreate --remove-orphans; }
 
 saudavel() {
     for _ in $(seq 1 40); do

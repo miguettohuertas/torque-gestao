@@ -19,7 +19,7 @@ Tudo é publicado só em `127.0.0.1`; a única entrada pública é o nginx.
 ```sh
 cp deploy/.env.prod.example deploy/.env.prod && chmod 600 deploy/.env.prod
 # preencha DB_PASSWORD e JWT_SECRET_KEY (openssl rand -hex 32)
-docker compose -f docker-compose.prod.yml --env-file deploy/.env.prod up -d --build
+docker compose -f docker-compose.prod.yml --env-file deploy/.env.prod up -d --build --force-recreate
 docker compose -f docker-compose.prod.yml --env-file deploy/.env.prod exec api python -m app.seed
 ```
 
@@ -113,7 +113,7 @@ produção cair, o GitHub avisa por e-mail.
 ```sh
 git pull
 sudo bash deploy/instalar.sh     # nginx com limite de login + timers de backup e deploy
-docker compose -f docker-compose.prod.yml --env-file deploy/.env.prod up -d --build
+docker compose -f docker-compose.prod.yml --env-file deploy/.env.prod up -d --build --force-recreate
 bash deploy/backup.sh && bash deploy/testar-restauracao.sh
 ```
 
@@ -135,7 +135,7 @@ Depois, a mesma stack de produção sobe local (só em `127.0.0.1`):
 
 ```sh
 cp deploy/.env.prod.example deploy/.env.prod   # preencha com openssl rand -hex 32
-docker compose -f docker-compose.prod.yml --env-file deploy/.env.prod up -d --build
+docker compose -f docker-compose.prod.yml --env-file deploy/.env.prod up -d --build --force-recreate
 docker compose -f docker-compose.prod.yml --env-file deploy/.env.prod exec api python -m app.seed
 python3 apps/api/tests/smoke.py http://127.0.0.1:8210 --front http://127.0.0.1:3210 --producao
 bash deploy/backup.sh && bash deploy/testar-restauracao.sh
