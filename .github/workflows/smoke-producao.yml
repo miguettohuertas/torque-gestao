@@ -1,12 +1,14 @@
 name: Smoke test da produção
 
 # Verificação rápida e SOMENTE LEITURA do ambiente publicado (nada é criado):
-# confere API, banco, contrato, proteção das rotas e o front-end. Roda todo dia
-# de manhã e pode ser disparado à mão depois de cada deploy (Actions > Run workflow).
+# confere API, banco, documentação fechada, proteção das rotas e o front-end.
+# Roda de hora em hora (monitoramento: o GitHub avisa por e-mail quando falha)
+# e pode ser disparado à mão (Actions > Run workflow). O deploy automático
+# (deploy/atualizar.sh) roda o mesmo teste logo depois de publicar.
 
 on:
   schedule:
-    - cron: "0 11 * * *"   # 08:00 em Brasília
+    - cron: "17 * * * *"   # de hora em hora
   workflow_dispatch:
     inputs:
       api:
@@ -26,4 +28,4 @@ jobs:
         with:
           python-version: "3.11"
       - name: Rodar o smoke test
-        run: python apps/api/tests/smoke.py "${{ inputs.api || 'https://torquegestao.duckdns.org/api' }}" --front "${{ inputs.front || 'https://torquegestao.duckdns.org' }}"
+        run: python apps/api/tests/smoke.py "${{ inputs.api || 'https://torquegestao.duckdns.org/api' }}" --front "${{ inputs.front || 'https://torquegestao.duckdns.org' }}" --producao
